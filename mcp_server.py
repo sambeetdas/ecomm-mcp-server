@@ -53,10 +53,41 @@ async def get_product_by_id(product_id):
     """
     return product_service.get_product_by_id(product_id)
 
+@mcp.tool()
+async def add_to_cart(self, customer_id, product_id, quantity):
+        """
+        Adds a specified quantity of a product to the user's session cart.
 
+        Args:
+        customer_id: ID of the user/customer adding to cart
+        product_id: ID of the product being ordered
+        quantity: number of units being ordered
+        """
+        return order_service.add_to_cart(customer_id, product_id, quantity)
 
+@mcp.tool()
+async def place_order(customer_id, product_id, quantity):
+    """
+    Places an order for a product.
 
+    Args:
+    customer_id: ID of the customer or user placing the order
+    product_id: ID of the product being ordered
+    quantity: number of units being ordered
+    """
+    return order_service.place_order(customer_id, product_id, quantity)
 
+@mcp.tool()
+async def cancel_order(self, order_id, customer_id):
+    """
+    Cancels an entire order and restores product stock levels.
+    Ensures the user canceling the order is the one who placed it.
+
+    Args:
+    order_id: ID of the order to cancel
+    customer_id: ID of the customer who placed the order    
+    """
+    return order_service.cancel_order(order_id, customer_id)
 
 if __name__ == "__main__":
     mcp.run(transport='streamable-http')
